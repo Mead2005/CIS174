@@ -41,9 +41,14 @@
             <option>QA</option>
             <option>Done</option>
         </select>
+        <span asp-validation-for="Status" class="text-danger"></span>
     </div>
 
     <button type="submit" class="btn btn-primary">Save Changes</button>
 </form>
 
 <p><a asp-action="Index">Back to Tickets</a></p>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
