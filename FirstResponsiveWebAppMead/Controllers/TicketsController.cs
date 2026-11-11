@@ -1,21 +1,26 @@
-﻿using FirstResponsiveWebAppMead.Models;
+﻿using FirstResponsiveWebAppMead.Data;
+using FirstResponsiveWebAppMead.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FirstResponsiveWebAppMead.Controllers
 {
     public class TicketsController : Controller
     {
-        private static List<Ticket> tickets = new();
-        private static int nextId = 1;
+        private readonly TicketContext context;
+
+        public TicketsController(TicketContext ctx)
+        {
+            context = ctx;
+        }
 
         public IActionResult Index()
         {
-            return View(tickets);
+            return View(context.Tickets.ToList());
         }
 
         public IActionResult Create()
         {
-            return View();
+            return View(new Ticket { Status = "To Do"});
         }
 
         [HttpPost]
@@ -23,8 +28,8 @@ namespace FirstResponsiveWebAppMead.Controllers
         {
             if (ModelState.IsValid)
             {
-                ticket.Id = nextId++;
-                tickets.Add(ticket);
+                context.Tickets.Add(ticket);
+                context.SaveChanges();
                 return RedirectToAction("Index");
             }
 
@@ -33,7 +38,7 @@ namespace FirstResponsiveWebAppMead.Controllers
 
         public IActionResult Edit(int id)
         {
-            var ticket = tickets.FirstOrDefault(t => t.Id == id);
+            var ticket = context.Tickets.Find(id);
 
             if (ticket == null)
                 return NotFound();
@@ -46,7 +51,7 @@ namespace FirstResponsiveWebAppMead.Controllers
         {
             if (ModelState.IsValid)
             {
-                var existingTicket = tickets.FirstOrDefault(t => t.Id == ticket.Id);
+                var existingTicket = context.Tickets.Find(ticket.Id);
 
                 if (existingTicket == null)
                     return NotFound();
@@ -57,6 +62,8 @@ namespace FirstResponsiveWebAppMead.Controllers
                 existingTicket.PointValue = ticket.PointValue;
                 existingTicket.Status = ticket.Status;
 
+                context.SaveChanges();
+
                 return RedirectToAction("Index");
             }
 
@@ -66,10 +73,13 @@ namespace FirstResponsiveWebAppMead.Controllers
         [HttpPost]
         public IActionResult Delete(int id)
         {
-            var ticket = tickets.FirstOrDefault(t => t.Id == id);
+            var ticket = context.Tickets.Find(id);
 
             if (ticket != null)
-                tickets.Remove(ticket);
+            {
+                context.Tickets.Remove(ticket);
+                context.SaveChanges();
+            }
 
             return RedirectToAction("Index");
         }
