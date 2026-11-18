@@ -1,4 +1,5 @@
 using FirstResponsiveWebAppMead.Data;
+using FirstResponsiveWebAppMead.Services;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Cryptography.X509Certificates;
 
@@ -13,6 +14,7 @@ namespace FirstResponsiveWebAppMead
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+            builder.Services.AddScoped<ITicketService, TicketService>();
 
             builder.Services.AddDbContext<TicketContext>(options =>
                 options.UseSqlServer(
