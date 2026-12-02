@@ -20,3 +20,26 @@ html {
 body {
   margin-bottom: 60px;
 }
+
+.status-button {
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    color: white;
+}
+
+.status-todo {
+    background-color: gray;
+}
+
+.status-progress {
+    background-color: blue;
+}
+
+.status-qa {
+    background-color: orange;
+}
+
+.status-done {
+    background-color: green;
+}
